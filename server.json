@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.cplofmngs/klee",
+  "title": "Klee — Live Music Visualizer & EBU R128 LUFS Meter",
+  "description": "Local stdio MCP server built into Klee (macOS & Windows) to read live music telemetry (BPM, bar, stems, section) and direct 3-layer GPU visuals, 3D camera, media trays, and sandboxed GLSL shaders over loopback.",
+  "version": "0.9.4",
+  "websiteUrl": "https://www.cplofmngs.com/klee",
+  "repository": {
+    "url": "https://github.com/MohamedFekryyy/klee-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "com.cplofmngs.klee",
+      "version": "0.9.4",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "KLEE_TOKEN",
+          "description": "Per-install Bearer token shown in Klee -> Controls -> Setup -> Allow agents (optional on direct installs; auto-read from local agent.token).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "KLEE_PORT",
+          "description": "Loopback port Klee listens on (default 47320).",
+          "isRequired": false,
+          "default": "47320"
+        }
+      ]
+    }
+  ]
+}
